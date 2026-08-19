@@ -1,0 +1,318 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* RESQ AI Dashboard Styles */
+.resq-dashboard {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0f172a, #1e293b);
+  background-size: 400% 400%;
+  animation: gradientShift 20s ease infinite;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Animated Background */
+.resq-dashboard::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 90% 80%, rgba(148, 163, 184, 0.12) 0%, transparent 45%);
+  pointer-events: none;
+  animation: float 20s ease-in-out infinite;
+  z-index: 0;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+/* Header Section */
+.resq-header {
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 16px 32px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  animation: slideDown 0.6s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  z-index: 1;
+}
+
+.logo-icon {
+  font-size: 3em;
+  animation: pulse 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.5));
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.brand-name {
+  margin: 0;
+  font-size: 2em;
+  color: #f8fafc;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  animation: none;
+  font-family: 'Poppins', sans-serif;
+}
+
+@keyframes glow {
+  0%, 100% { filter: drop-shadow(0 0 5px rgba(0, 245, 255, 0.5)); }
+  50% { filter: drop-shadow(0 0 20px rgba(255, 0, 255, 0.8)); }
+}
+
+.header-subtitle {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.9em;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(153, 27, 27, 0.2);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: #fecaca;
+  font-weight: 700;
+  font-size: 0.85em;
+  letter-spacing: 1px;
+  animation: fadeIn 1s ease-in;
+  z-index: 1;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.pulse-dot {
+  width: 10px;
+  height: 10px;
+  background: #ef4444;
+  border-radius: 50%;
+  animation: pulseDot 1.5s ease-in-out infinite;
+  box-shadow: 0 0 10px #ef4444;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.7; }
+}
+
+/* Main Content */
+.main-content {
+  position: relative;
+  z-index: 1;
+  padding: 24px 28px;
+  animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Dashboard Content Wrapper */
+.main-dashboard-content {
+  width: 100%;
+  height: 100%;
+}
+
+.divider-line {
+  width: 100%;
+  height: 1px;
+  background: rgba(148, 163, 184, 0.35);
+  margin: 20px 0;
+}
+
+/* Mid Header Section */
+.mid-header-section {
+  width: 100%;
+  padding: 20px 0;
+  animation: slideUp 0.9s ease-out;
+}
+
+.section-title {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.emergency-title {
+  font-size: 1.8em;
+  font-weight: 800;
+  color: white;
+  margin: 0;
+  text-shadow: 0 0 20px rgba(0, 245, 255, 0.5);
+  animation: titleGlow 3s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+  0%, 100% { text-shadow: 0 0 10px rgba(0, 245, 255, 0.3); }
+  50% { text-shadow: 0 0 25px rgba(255, 0, 255, 0.6); }
+}
+
+.emergency-tabs {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.tab-item {
+  font-size: 0.95em;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 8px 16px;
+  border-radius: 8px;
+  position: relative;
+}
+
+.tab-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(135deg, #00f5ff, #ff00ff);
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+}
+
+.tab-item:hover {
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tab-item:hover::after {
+  width: 80%;
+}
+
+.tab-item.active {
+  color: #ff3333;
+  background: rgba(255, 51, 51, 0.1);
+  font-weight: 700;
+}
+
+.tab-item.active::after {
+  width: 80%;
+  background: #ff3333;
+}
+
+/* Leaflet Map Styling */
+.leaflet-container {
+  margin-top: 10px;
+  width: 100%;
+  height: 220px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .resq-header {
+    padding: 15px 20px;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .header-logo {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .brand-name {
+    font-size: 2em;
+  }
+
+  .header-subtitle {
+    font-size: 0.95em;
+  }
+
+  .logo-icon {
+    font-size: 2.5em;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-name {
+    font-size: 1.6em;
+  }
+
+  .header-subtitle {
+    font-size: 0.85em;
+  }
+
+  .main-content {
+    padding: 15px;
+  }
+}
